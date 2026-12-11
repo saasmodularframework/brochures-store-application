@@ -21,7 +21,6 @@
   }
   addEventListener('scroll', progress, { passive: true }); progress();
 
-  var v = document.getElementById('introVideo');
-  v.addEventListener('error', function () { v.remove(); });
-  var pr = v.play && v.play(); if (pr && pr.catch) pr.catch(function () {});
+  var m = /^[\w-]+\.html(\?page=\d+)?$/.exec(new URLSearchParams(location.search).get('next') || '');
+  if (m) [].forEach.call(document.querySelectorAll('.enter, .skip'), function (a) { a.href = m[0]; });
 })();

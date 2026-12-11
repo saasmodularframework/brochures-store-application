@@ -62,25 +62,26 @@
       else { card.classList.remove('min'); if (card.requestFullscreen) card.requestFullscreen(); }
     }
   });
-  // Enlarged (full screen) card: replace the gif with light.mp4 / dark.mp4 by theme
+
   function themeName() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function setMedia(card, on) {
     var body = card.querySelector('.body'); if (!body) return;
     var v = body.querySelector('video');
     if (!on) {
       if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
-      body.classList.remove('has-video');
+      body.classList.remove('has-video'); card.classList.remove('vid');
       return;
     }
     if (!v) {
       v = document.createElement('video');
-      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-      v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Preview video');
-      v.addEventListener('error', function () { body.classList.remove('has-video'); v.remove(); }); // missing file: keep the gif
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.controls = false;
+      v.setAttribute('muted', ''); v.setAttribute('autoplay', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Preview video');
+      v.addEventListener('error', function () { body.classList.remove('has-video'); card.classList.remove('vid'); v.remove(); }); // missing file: keep the gif
+      v.addEventListener('loadeddata', function () { var q = v.play(); if (q && q.catch) q.catch(function () {}); });
       body.appendChild(v);
     }
     v.src = themeName() + '.mp4';
-    body.classList.add('has-video');
+    body.classList.add('has-video'); card.classList.add('vid');
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
   document.addEventListener('themechange', function () {
