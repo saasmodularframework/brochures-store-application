@@ -1,0 +1,101 @@
+:root {
+  --c1: #6d6875; --c2: #3f3a48;
+  --ink: #f6f2f8; --panel: #4f4959; --edge: #26222d;
+  --btn: #5f596b; --btn-hi: #7a7388;
+  --body: #fbf7ec; --body-ink: #2a2a2a;
+  --cols: 5; --speed: 36s;
+  --map-bg: #c9f2a4; --map-bg-hi: #dbfabc; --map-border: #5b9e2e; --map-ink: #16300a;
+}
+[data-theme="light"] {
+  --c1: #f2e8cf; --c2: #eadfc0;
+  --ink: #2a2118; --panel: #fffaf0; --edge: #3a2f22;
+  --btn: #f5ead0; --btn-hi: #fff7e0;
+  --map-bg: #e4dbf3; --map-bg-hi: #d3c6ec; --map-border: #4b2f7a; --map-ink: #2a1a45;
+}
+* { box-sizing: border-box; outline-color: #fa5a85; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  background: repeating-linear-gradient(-45deg, var(--c1), var(--c1) 20px, var(--c2) 20px, var(--c2) 40px);
+  background-attachment: fixed; display: flex; flex-direction: column;
+}
+
+body, button, a { text-transform: uppercase; }
+
+#webgl { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+.retro {
+  font: inherit; font-weight: 700; color: var(--ink); background: var(--btn);
+  border: 3px outset var(--btn-hi); padding: 4px 10px; cursor: pointer; text-decoration: none;
+  white-space: nowrap; display: inline-flex; align-items: center;
+}
+.retro:hover { background: var(--btn-hi); }
+.retro:active, .retro[aria-current="page"] { border-style: inset; }
+
+.top { position: sticky; top: 0; z-index: 20; background: var(--panel); border-bottom: 4px double var(--edge); }
+.titlebar-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px 4px; }
+h1 { margin: 0; font-size: clamp(1rem, 2.4vw, 1.6rem); }
+.bookmarks { display: flex; align-items: stretch; gap: 8px; padding: 4px 14px 10px; }
+.fixed { flex: 0 0 auto; padding: 4px 8px; }
+.ticker { flex: 1; overflow: hidden; min-width: 0; }
+.ticker-track { display: flex; gap: 8px; width: max-content; animation: tick var(--speed) linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes tick { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px; }
+.pager { display: flex; gap: 6px; flex-wrap: wrap; }
+
+main { flex: 1; }
+.rows { display: grid; gap: 18px; padding: 0 0 24px; }
+.row { overflow: hidden; padding: 8px 0 12px; }
+.track { display: flex; align-items: flex-start; width: calc(var(--n) * var(--k) * 100% / var(--cols)); }
+.row.ltr .track { animation: ltr var(--speed) linear infinite; }
+.row.rtl .track { animation: rtl var(--speed) linear infinite; }
+.row:hover .track { animation-play-state: paused; }
+@keyframes ltr { from { transform: translateX(calc(-100% / var(--k))); } to { transform: translateX(0); } }
+@keyframes rtl { from { transform: translateX(0); } to { transform: translateX(calc(-100% / var(--k))); } }
+.cell { flex: 0 0 calc(100% / (var(--n) * var(--k))); padding: 0 10px; }
+
+.card, .map-win { border: 3px outset var(--btn-hi); background: var(--panel); box-shadow: 4px 4px 0 var(--edge); }
+.tbar { display: flex; align-items: center; gap: 8px; padding: 3px 6px; background: linear-gradient(90deg, #14307a, #4a82d8); color: #fff; font-size: .78rem; }
+.tbar .tt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btns { display: flex; gap: 4px; }
+.wb { width: 18px; height: 18px; padding: 0; font: 700 11px/1 "Courier New", monospace; background: #d9d3c2; color: #111; border: 2px outset #fff; cursor: pointer; }
+.wb:active { border-style: inset; }
+.wb.close:hover { background: #e2564e; color: #fff; }
+
+.win {
+  position: relative; aspect-ratio: 4 / 3; padding: 16px 12px 12px; display: flex;
+  background: repeating-linear-gradient(45deg, var(--s1), var(--s1) 12px, var(--s2) 12px, var(--s2) 24px);
+}
+.icon { position: absolute; top: 6px; left: 6px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 8px; transition: box-shadow .2s; }
+.icon svg { width: 30px; height: 30px; }
+.card.lit .icon { box-shadow: 0 0 18px 8px rgba(255, 233, 168, .75); }
+.body { margin: auto; width: 74%; padding: 10px; background: var(--body); border-radius: 18px; border: 2px solid rgba(0,0,0,.25); }
+.body img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; image-rendering: pixelated; border-radius: 10px; }
+.redir { display: block; padding: 6px 8px; text-align: center; font-weight: 700; color: var(--ink); background: var(--panel); border-top: 2px solid var(--edge); text-decoration: none; }
+.redir:hover { text-decoration: underline; }
+.card.min .win, .card.min .redir { display: none; }
+.card:fullscreen { display: flex; flex-direction: column; border: 0; width: 100vw; height: 100vh; }
+.card:fullscreen .win { flex: 1; min-height: 0; aspect-ratio: auto; }
+.card:fullscreen .body { width: auto; height: 85%; aspect-ratio: 4 / 3; }
+.card:fullscreen .body img { height: 100%; }
+
+.map-win { margin: 14px; }
+.map-body { padding: 16px; }
+.map-body h2 { margin: 0 0 4px; }
+.map-body p { margin: 0; }
+.map-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.map-item { background: var(--map-bg); color: var(--map-ink); border: 2px solid var(--map-border); border-radius: 14px; transition: background .15s; }
+.map-item:hover { background: var(--map-bg-hi); }
+.map-item a { display: block; padding: 14px 10px; text-align: center; font-weight: 700; color: inherit; text-decoration: none; }
+.map-item a:hover, .map-item a:focus { text-decoration: none; }
+
+footer { padding: 14px; text-align: center; background: var(--panel); border-top: 4px double var(--edge); }
+
+@media (max-width: 1100px) { :root { --cols: 3; } }
+@media (max-width: 900px)  { .map-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px)  { :root { --cols: 2; } }
+@media (max-width: 520px)  { .map-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ticker-track, .track { animation: none !important; } .ticker, .row { overflow-x: auto; } }

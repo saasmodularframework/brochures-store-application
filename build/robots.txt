@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brochures-store-application.onrender.com/sitemap.xml
