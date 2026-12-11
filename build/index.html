@@ -6,8 +6,10 @@
   <title>brochures-store-application</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.classList.add("js")}catch(e){}</script>
 </head>
 <body>
+  <div id="loader" class="loader" role="status" aria-live="polite"><div class="spin"><span class="ring"></span><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#b5838d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></div><span class="sr">Loading</span></div>
   <div id="webgl" aria-hidden="true"></div>
 
   <header class="top">
@@ -16,12 +18,9 @@
       <button id="themeBtn" class="retro" aria-label="Switch between light and dark theme">Light</button>
     </div>
     <nav class="bookmarks" aria-label="All fifty brochure sites">
-      <a class="retro fixed" href="index.html" title="Home" aria-label="Home" aria-current="page">
-        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#7bb38d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="retro fixed" href="sitemap.html" title="Sitemap" aria-label="Sitemap">
-        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="11" y="3" width="10" height="7"/><rect x="1.5" y="22" width="9" height="7"/><rect x="11.5" y="22" width="9" height="7"/><rect x="21.5" y="22" width="9" height="7"/><path d="M16 10v6M6 22v-6h20v6M16 16v6"/></svg>
-      </a>
+      <a class="retro fixed" href="index.html" title="Home" aria-label="Home" aria-current="page"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#7bb38d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></a>
+      <a class="retro fixed" href="intro.html" title="Intro" aria-label="Intro"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22"/><path d="M13 11l8 5-8 5z" fill="currentColor"/></svg></a>
+      <a class="retro fixed" href="sitemap.html" title="Sitemap" aria-label="Sitemap"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="11" y="3" width="10" height="7"/><rect x="1.5" y="22" width="9" height="7"/><rect x="11.5" y="22" width="9" height="7"/><rect x="21.5" y="22" width="9" height="7"/><path d="M16 10v6M6 22v-6h20v6M16 16v6"/></svg></a>
       <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
     </nav>
   </header>

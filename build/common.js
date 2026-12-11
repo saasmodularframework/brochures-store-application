@@ -86,17 +86,24 @@
   }
   window.BS = { sites: sites, pad: pad };
 
-  // theme
+  var loader = document.getElementById('loader');
+  function hideLoader() { if (loader) loader.classList.add('done'); }
+  function hideSoon() { setTimeout(hideLoader, Math.max(0, 600 - performance.now())); }
+  if (document.readyState === 'complete') hideSoon(); else addEventListener('load', hideSoon);
+  addEventListener('pageshow', function (e) { if (e.persisted) hideLoader(); });
+  setTimeout(hideLoader, 8000);
+
   var root = document.documentElement, themeBtn = document.getElementById('themeBtn');
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
     try { localStorage.setItem('theme', t); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
   }
   var saved = null; try { saved = localStorage.getItem('theme'); } catch (e) {}
   setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
   themeBtn.onclick = function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); };
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var yr = document.getElementById('year'); if (yr) yr.textContent = new Date().getFullYear();
 
   var html = '';
   for (var d = 0; d < 2; d++) sites.forEach(function (s) {
