@@ -17,6 +17,13 @@ hover spotlight effect.
 - Deep links to a page: `index.html?page=3`.
 - Responsive column count (5 / 3 / 2) and `prefers-reduced-motion` support.
 - three.js spotlight on the icon of the hovered card.
+- **Enlarged card video:** in full screen the card's gif is replaced by `light.mp4` or `dark.mp4`
+  (matching the current theme, and switching live if the theme is toggled). If the file is
+  missing the gif stays.
+- **Intro page** (`intro.html`): `dark.mp4` background, animated, scroll-snapped titles.
+- **404 page** (`404.html`): same striped background and working header (theme, links, ticker).
+  Uses absolute asset paths so it works at any URL depth; Render serves it automatically.
+- **Page-load spinner** with the brochure icon on every page.
 
 ## Project structure
 
@@ -27,6 +34,9 @@ hover spotlight effect.
 ├── render.yaml       # Render static-site config
 └── src/
     ├── index.html    # main page
+    ├── intro.html    # intro page
+    ├── intro.js
+    ├── 404.html      # not-found page
     ├── sitemap.html  # sitemap page
     ├── common.js     # data (URLs, colours), theme toggle, header ticker
     ├── app.js        # pages, rows, card windows, three.js effect
@@ -47,13 +57,13 @@ Each brochure has its own URL in the `URLS` array.
 Requires Node.js (no `npm install` needed; there are no dependencies).
 
 ```bash
-npm run build          # outputs ./build
-npx serve build        # or any static file server, to preview locally
+npm run build         
+npx serve build       
 ```
 
 `build.js` uses the site's public address for `sitemap.xml` and `robots.txt`, taken from
 the `SITE_URL` environment variable, then `RENDER_EXTERNAL_URL`, then the default
-`https://brochures-store-application.onrender.com`.
+`https://brochures-store.onrender.com`.
 
 ## Deploy (Render)
 

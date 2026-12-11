@@ -62,12 +62,38 @@
       else { card.classList.remove('min'); if (card.requestFullscreen) card.requestFullscreen(); }
     }
   });
+  // Enlarged (full screen) card: replace the gif with light.mp4 / dark.mp4 by theme
+  function themeName() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function setMedia(card, on) {
+    var body = card.querySelector('.body'); if (!body) return;
+    var v = body.querySelector('video');
+    if (!on) {
+      if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+      body.classList.remove('has-video');
+      return;
+    }
+    if (!v) {
+      v = document.createElement('video');
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Preview video');
+      v.addEventListener('error', function () { body.classList.remove('has-video'); v.remove(); }); // missing file: keep the gif
+      body.appendChild(v);
+    }
+    v.src = themeName() + '.mp4';
+    body.classList.add('has-video');
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  document.addEventListener('themechange', function () {
+    var full = document.fullscreenElement;
+    if (full && full.classList && full.classList.contains('card')) setMedia(full, true);
+  });
   function checkCols() { 
     if (document.fullscreenElement) return;
     var c = cols(); if (c !== lastCols) { lastCols = c; render(); }
   }
   addEventListener('resize', checkCols);
   document.addEventListener('fullscreenchange', function () {
+    rowsEl.querySelectorAll('.card').forEach(function (c) { setMedia(c, c === document.fullscreenElement); });
     rowsEl.querySelectorAll('[data-act="max"]').forEach(function (b) {
       var full = b.closest('.card') === document.fullscreenElement;
       b.innerHTML = full ? '&#10064;' : '&#9633;';
