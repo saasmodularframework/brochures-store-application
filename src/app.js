@@ -62,7 +62,7 @@
       else { card.classList.remove('min'); if (card.requestFullscreen) card.requestFullscreen(); }
     }
   });
-
+  // Enlarged (full screen) card: replace the gif with light.mp4 / dark.mp4 by theme
   function themeName() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function setMedia(card, on) {
     var body = card.querySelector('.body'); if (!body) return;
