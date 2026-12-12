@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{var r=document.referrer;if(!r||new URL(r).origin!==location.origin)location.replace("intro.html?next="+encodeURIComponent((location.pathname.split("/").pop()||"index.html")+location.search))}catch(e){}</script>
+  <script>try{var r=document.referrer;if(!r||new URL(r).origin!==location.origin){try{var n=(location.pathname.split("/").pop()||"index.html")+location.search;if(n!=="index.html")sessionStorage.setItem("next",n)}catch(e){}location.replace("intro.html")}}catch(e){}</script>
   <title>Sitemap - brochures-store-application</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
