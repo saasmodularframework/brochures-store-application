@@ -21,9 +21,9 @@
   }
   addEventListener('scroll', progress, { passive: true }); progress();
 
-var want = null;
-try { want = sessionStorage.getItem('next'); sessionStorage.removeItem('next'); } catch (e) {}
-var m = /^[\w-]+\.html(\?page=\d+)?$/.exec(want || '');
-if (m) [].forEach.call(document.querySelectorAll('.enter, .skip'), function (a) { a.href = m[0]; });
-if (location.search) history.replaceState(null, '', location.pathname);
+  var want = null;
+  try { want = sessionStorage.getItem('next'); sessionStorage.removeItem('next'); } catch (e) {}
+  var m = /^[\w-]+\.html(\?page=\d+)?$/.exec(want || '');
+  if (m) [].forEach.call(document.querySelectorAll('.enter, .skip'), function (a) { a.href = m[0]; });
+  if (location.search) history.replaceState(null, '', location.pathname); // drop any old ?next=... from the address
 })();

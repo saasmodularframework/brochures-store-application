@@ -1,16 +1,41 @@
 (function () {
-  var TOTAL = 50;
+  var TOTAL = 100;
   var URLS = [
     'https://mobile-apps-server.onrender.com', // 01
-    'https://github.com/saasmodularframework/scenery-attributive', // 02
+    'https://mobile-apps-server.onrender.com', // 02
     'https://mobile-apps-server.onrender.com', // 03
     'https://mobile-apps-server.onrender.com', // 04
-    'https://github.com/saasmodularframework/oulad-predictive-analytics', // 05
+    'https://mobile-apps-server.onrender.com', // 05
     'https://mobile-apps-server.onrender.com', // 06
+    'https://mobile-apps-server.onrender.com', // 07
+    'https://mobile-apps-server.onrender.com', // 08
+    'https://mobile-apps-server.onrender.com', // 09
+    'https://mobile-apps-server.onrender.com', // 10
+    'https://mobile-apps-server.onrender.com', // 11
+    'https://github.com/saasmodularframework/scenery-attributive', // 02
+    'https://github.com/saasmodularframework/repair-catalogue', // 03
+    'https://mobile-apps-server.onrender.com', // 04
+    'https://mobile-apps-server.onrender.com', // 05
+    'https://github.com/saasmodularframework/oulad-predictive-analytics', // 06
     'https://mobile-apps-server.onrender.com', // 07
     'https://github.com/saasmodularframework/droughts-sustainability', // 08
     'https://mobile-apps-server.onrender.com', // 09
     'https://github.com/saasmodularframework/admin-matrix-dashboard', // 10
+    'https://mobile-apps-server.onrender.com', // 01
+    'https://mobile-apps-server.onrender.com', // 02
+    'https://mobile-apps-server.onrender.com', // 03
+    'https://mobile-apps-server.onrender.com', // 04
+    'https://mobile-apps-server.onrender.com', // 05
+    'https://mobile-apps-server.onrender.com', // 01
+    'https://mobile-apps-server.onrender.com', // 02
+    'https://mobile-apps-server.onrender.com', // 03
+    'https://mobile-apps-server.onrender.com', // 04
+    'https://mobile-apps-server.onrender.com', // 05
+    'https://mobile-apps-server.onrender.com', // 06
+    'https://mobile-apps-server.onrender.com', // 07
+    'https://mobile-apps-server.onrender.com', // 08
+    'https://mobile-apps-server.onrender.com', // 08
+    'https://mobile-apps-server.onrender.com', // 10
     'https://github.com/saasmodularframework/nodejs-shopping-cart', // 11
     'https://github.com/saasmodularframework/azure-java-appm', // 12
     'https://github.com/saasmodularframework/travel-recommendation', // 13
@@ -35,6 +60,26 @@
     'https://github.com/saasmodularframework/backend-nodejs-capstone', // 32
     'https://github.com/saasmodularframework/back-end-development-capstone', // 33
     'https://github.com/saasmodularframework/dealer-evaluation', // 34
+    'https://mobile-apps-server.onrender.com', // 01
+    'https://mobile-apps-server.onrender.com', // 02
+    'https://mobile-apps-server.onrender.com', // 03
+    'https://mobile-apps-server.onrender.com', // 04
+    'https://mobile-apps-server.onrender.com', // 05
+    'https://mobile-apps-server.onrender.com', // 01
+    'https://mobile-apps-server.onrender.com', // 02
+    'https://mobile-apps-server.onrender.com', // 03
+    'https://mobile-apps-server.onrender.com', // 04
+    'https://mobile-apps-server.onrender.com', // 05
+    'https://mobile-apps-server.onrender.com', // 06
+    'https://mobile-apps-server.onrender.com', // 07
+    'https://mobile-apps-server.onrender.com', // 08
+    'https://mobile-apps-server.onrender.com', // 09
+    'https://mobile-apps-server.onrender.com', // 10
+    'https://mobile-apps-server.onrender.com', // 11
+    'https://mobile-apps-server.onrender.com', // 12
+    'https://mobile-apps-server.onrender.com', // 13
+    'https://mobile-apps-server.onrender.com', // 14
+    'https://mobile-apps-server.onrender.com', // 15
     'https://github.com/saasmodularframework/laravel-application', // 35
     'https://github.com/saasmodularframework/goods-store-website', // 36
     'https://github.com/saasmodularframework/display-workflow-utility', // 37
@@ -47,6 +92,11 @@
     'https://github.com/saasmodularframework/stickers-transfer-application', // 44
     'https://github.com/saasmodularframework/java-library-application', // 45
     'https://github.com/saasmodularframework/data-systems-application', // 46
+    'https://mobile-apps-server.onrender.com', // 01
+    'https://mobile-apps-server.onrender.com', // 02
+    'https://mobile-apps-server.onrender.com', // 03
+    'https://mobile-apps-server.onrender.com', // 04
+    'https://mobile-apps-server.onrender.com', // 05
     'https://github.com/saasmodularframework/websites-css-preprocessing', // 47
     'https://github.com/saasmodularframework/flask-application', // 48
     'https://github.com/saasmodularframework/query-filtering-swiftui', // 49
@@ -61,23 +111,34 @@
   };
 
   var ROW1 = [
-    ['#725752', '#878e88'], 
+    ['#725752', '#878e88'],  
     ['#736b60', '#aa968a'],  
-    ['#dbd4ce', '#b6cbde'],  
-    ['#351431', '#bdc696']   
+    ['#dbd4ce', '#b6cbde'], 
+    ['#351431', '#bdc696'], 
+    null,                   
+    ['#a17c6b', '#5b7b7a'], 
+    ['#4a4a48', '#566246'],
+    ['#111344', '#dae0f2'], 
+    ['#988878', '#b2ffa8'],  
+    null                     
   ];
 
   var ROW2 = [
-    ['#88498f', '#779fa1'], 
+    ['#88498f', '#779fa1'],  
     ['#86e7b8', '#d0ffb7'],  
     ['#39304a', '#c8ab83'],  
     ['#86e7b8', '#d0ffb7'], 
-    ['#c8963e', '#9e6049']  
+    ['#c8963e', '#9e6049'],  
+    null,                 
+    ['#52154e', '#f9cff2'],  
+    ['#754668', '#002e2c'], 
+    ['#d1d3c4', '#fe5f55'],  
+    ['#e5d1d0', '#767b91']  
   ];
-  var POS = 3;               
-  var CUSTOM = {};         
-  ROW1.forEach(function (c, pg) { CUSTOM[pg * 10 + POS] = c; });
-  ROW2.forEach(function (c, pg) { CUSTOM[pg * 10 + 5 + POS] = c; });
+  var POS = 3;              
+  var CUSTOM = {};
+  ROW1.forEach(function (c, pg) { if (c) CUSTOM[pg * 10 + POS] = c; });
+  ROW2.forEach(function (c, pg) { if (c) CUSTOM[pg * 10 + 5 + POS] = c; });
   var pad = function (n) { return String(n).padStart(2, '0'); };
   var sites = [];
   for (var i = 1; i <= TOTAL; i++) {
